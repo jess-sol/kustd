@@ -84,6 +84,13 @@ kubectl delete secret test
 kubectl delete ns prod-backend prod-frontend
 ```
 
+Available annotations
+---------------------
+
+`kustd.ros.io/sync` - Specify namespace labels to sync resource to
+`kustd.ros.io/remove-annotations` - Comma separated list of annotations to remove from synced resource
+`kustd.ros.io/remove-labels` - Comma separated list of labels to remove from synced resource
+
 
 Making a release
 ----------------
