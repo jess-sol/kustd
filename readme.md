@@ -106,6 +106,32 @@ kubectl delete secret test
 kubectl delete ns prod-backend prod-frontend
 ```
 
+
+Other examples:
+---
+
+```yaml
+---
+kind: Secret
+metadata:
+  annotations:
+    # Deploy to namespace with needs-secret, no matter the value of the label
+    kustd.ros.io/sync: "needs-secret"
+---
+kind: Namespace
+metadata:
+  labels:
+    needs-secret: ""
+
+
+---
+kind: Secret
+metadata:
+  annotations:
+    kustd.ros.io/sync: "" # Sync to all namespaces
+```
+
+
 Available annotations
 ---------------------
 
