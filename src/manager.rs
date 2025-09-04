@@ -262,18 +262,22 @@ where
                 }
 
                 info!("Updating resource {}/{} in {}", namespace, name, dest_ns);
-                api.replace(&name, &PostParams::default(), &new_resource).await?;
+                if let Err(err) = api.replace(&name, &PostParams::default(), &new_resource).await {
+                    warn!("Failed to update resource {}/{}: {}", namespace, name, err);
+                }
             }
 
             // Create
             Err(kube::Error::Api(kube::core::ErrorResponse { code: 404, .. })) => {
                 info!("Creating resource {}/{} in {}", namespace, name, dest_ns);
-                api.create(&PostParams::default(), &new_resource).await?;
+                if let Err(err) = api.create(&PostParams::default(), &new_resource).await {
+                    warn!("Failed to create resource {}/{}: {}", namespace, name, err)
+                }
             }
 
             // Unexpected kube error
             Err(err) => {
-                return Err(Error::KubeError(err));
+                warn!("Failed to check for resource {} in namespace {}: {}", namespace, name, err);
             }
         }
     }
