@@ -18,7 +18,7 @@ metadata:
 subjects:
 - kind: ServiceAccount
   name: {{ include "kustd.serviceAccountName" . }}
-  namespace: kube-system
+  namespace: {{ .Release.Namespace }}
 roleRef:
   kind: ClusterRole
   name: {{ include "kustd.serviceAccountName" . }}
