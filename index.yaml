@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  kustd:
+  - apiVersion: v2
+    appVersion: v0.6.2
+    created: "2026-05-28T17:40:44.444055735Z"
+    description: A simple Kubernetes controller to syncronize resources across namespaces
+    digest: b24a4454bcffd50d6da4a1e5972f602de0cbeed2da737b9abb54e39eb7f32c5f
+    name: kustd
+    type: application
+    urls:
+    - https://github.com/jess-sol/kustd/releases/download/kustd-0.7.3/kustd-0.7.3.tgz
+    version: 0.7.3
+generated: "2026-05-28T17:40:44.444066926Z"
